@@ -1,0 +1,52 @@
+# STI War Room - configuration
+# After editing, restart the app (close the window and run start.bat again).
+
+agents:
+  dana:                       # HR / Organizational Behavior agent
+    provider: claude          # gemini | claude
+    model: claude-sonnet-5-5  # e.g. claude-sonnet-5-5 / claude-opus-5-5, or for gemini: gemini-2.5-flash
+    temperature: 0.6
+    max_tokens: 6000
+  alon:                       # PM advisor (RAG over knowledge/pm-udemy/)
+    provider: claude
+    model: claude-sonnet-5-5
+    temperature: 0.5
+    max_tokens: 6000
+  noa:                        # Branding & marketing (guides in knowledge/Branding/ + brand.md)
+    provider: claude
+    model: claude-sonnet-5-5
+    max_tokens: 6000
+  lior:                       # Visual design (brand.md + generated knowledge/design-web.md)
+    provider: claude          # design-web.md research always uses Claude web search
+    model: claude-sonnet-5-5
+    max_tokens: 6000
+    research_max_searches: 24 # web searches allowed when (re)building design-web.md
+
+rag:
+  # local  = Chroma's built-in offline embeddings (works without GEMINI_API_KEY; Hebrew queries are auto-translated for English docs)
+  # gemini = Gemini embeddings (needs GEMINI_API_KEY in .env)
+  embedding_provider: local
+  embedding_model: gemini-embedding-001
+  top_k: 6                    # chunks retrieved per question
+  chunk_size: 1400            # characters per chunk
+  chunk_overlap: 200
+
+uploads:
+  max_mb: 25                  # maximum size per uploaded file (MB)
+  direct_chars: 24000         # files longer than this are chunked into the local Chroma vector store
+  top_k: 5                    # chunks retrieved per chunked file per question
+
+chat:
+  history_window: 30          # how many recent messages each agent sees
+
+pricing:                      # for the cost meter only (estimate) – USD per 1M tokens [input, output]
+  models:
+    claude-sonnet-5-5: [2.00, 10.00]
+    claude-haiku-5-5: [0.10, 0.50]
+    claude-opus-5-5: [4.00, 20.00]
+  web_search_per_1000: 10.00  # USD per 1,000 web searches (design-web.md research)
+
+server:
+  host: 127.0.0.1
+  port: 8765
+  open_browser: true

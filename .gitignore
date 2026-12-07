@@ -1,0 +1,23 @@
+.env
+.venv/
+data/
+uploads/
+__pycache__/
+*.pyc
+knowledge/hr-summary.md
+knowledge/pm-udemy/*
+!knowledge/pm-udemy/.gitkeep
+
+*.log
+.tmp*
+*.tmp
+
+
+# Personal knowledge: keep your own files local
+knowledge/Branding/*
+!knowledge/Branding/brand.TEMPLATE.md
+knowledge/Desgin/
+knowledge/HR-Dana/
+knowledge/brand.md
+knowledge/design-web.md
+.claude/

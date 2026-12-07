@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>STI War Room</title>
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234338CA'/%3E%3Ccircle cx='11' cy='13' r='3' fill='white'/%3E%3Ccircle cx='21' cy='13' r='3' fill='white'/%3E%3Ccircle cx='16' cy='21' r='3' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ Top bar ============ -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="8" cy="9" r="2.6"/><circle cx="16" cy="9" r="2.6"/><circle cx="12" cy="16" r="2.6"/></svg>
+        </span>
+        <div class="brand-text">
+          <h1><bdi dir="ltr">STI War Room</bdi></h1>
+          <p>חדר מצב · ארבעה יועצים ואת/ה</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost only-mobile" id="filesBtn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          <span class="hide-xs">קבצים</span>
+          <span class="count-pill" id="filesCountMobile" hidden>0</span>
+        </button>
+        <button class="btn btn-ghost cost-chip" id="costBtn" type="button" aria-haspopup="dialog" title="עלות API משוערת – לחצו לפירוט">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+          <bdi dir="ltr" class="tnum" id="costValue">$0.00</bdi>
+          <span class="hide-xs">היום</span>
+        </button>
+        <button class="btn btn-ghost" id="summaryBtn" type="button" title="סיכום ישיבה: החלטות, משימות ואחראים">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M16 5h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2"/><path d="m9 13 2 2 4-4"/></svg>
+          <span class="hide-xs">סיכום ישיבה</span>
+        </button>
+        <button class="btn btn-ghost" id="teamBtn" type="button" aria-haspopup="dialog" title="פרטי הצוות ומקורות הידע">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="3.5"/><path d="M22 19v-1a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="hide-xxs">הצוות</span>
+        </button>
+        <button class="btn btn-ghost" id="reloadBtn" type="button" title="טעינה מחדש של קבצי הידע ואינדוקס חומרי הקורס (מקומי, ללא עלות)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span class="hide-xs">רענון ידע</span>
+        </button>
+        <button class="btn btn-ghost" id="clearBtn" type="button" title="ניקוי השיחה">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+          <span class="hide-xs">שיחה חדשה</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout" id="chatDropArea">
+      <!-- ============ Meeting room: table, seats, files on the table ============ -->
+      <aside class="room" id="sidebar" aria-label="חדר הישיבות">
+        <div class="stage" id="stage">
+          <div class="room-screen" aria-hidden="true"><span>STI</span> War Room</div>
+          <div class="seat-slot" data-area="dana"></div>
+          <div class="seat-slot" data-area="alon"></div>
+          <div class="seat-slot" data-area="noa"></div>
+          <div class="seat-slot" data-area="lior"></div>
+          <div class="table" id="meetingTable">
+            <button type="button" class="table-drop" id="tableDrop" aria-describedby="tableDropHint">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15h6"/></svg>
+              <span class="table-drop-title">הניחו קבצים על השולחן</span>
+              <span class="table-drop-hint" id="tableDropHint">גררו לכאן או לחצו לבחירה · עד 25 מ״ב</span>
+            </button>
+            <div class="table-papers" id="tablePapers" aria-live="polite"></div>
+          </div>
+          <div class="seat-slot seat-slot-head" data-area="user"></div>
+        </div>
+        <div class="room-files-wrap" id="roomFilesDesktop"></div>
+        <p class="roster-foot">לחיצה על כיסא מפנה את ההודעה הבאה רק אליו. אחרי שכולם עונים, כל אחד מוסיף לכל היותר תגובה קצרה אחת לחבר צוות אחד.</p>
+      </aside>
+
+      <!-- ============ Thread (meeting minutes) ============ -->
+      <main class="chat">
+
+        <div class="thread-scroll" id="scroll">
+          <div class="thread" id="thread" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="skeleton-list" id="skeleton" aria-hidden="true">
+              <div class="sk-row"><span class="sk-avatar"></span><span class="sk-lines"><i></i><i></i></span></div>
+              <div class="sk-row"><span class="sk-avatar"></span><span class="sk-lines"><i></i><i></i><i></i></span></div>
+              <div class="sk-row"><span class="sk-avatar"></span><span class="sk-lines"><i></i></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Composer ============ -->
+        <form class="composer" id="composer" autocomplete="off">
+          <input
+            type="file"
+            id="fileInput"
+            multiple
+            accept=".pdf,.docx,.pptx,.xlsx,.csv,.txt,.md,.markdown,.png,.jpg,.jpeg,.webp"
+            hidden
+          />
+
+          <div class="composer-top">
+            <span class="composer-label" id="toLabel">אל:</span>
+            <div class="toggle-group" role="radiogroup" aria-labelledby="toLabel" id="targetGroup">
+              <button type="button" role="radio" class="toggle" data-target="" aria-checked="true">כולם</button>
+              <button type="button" role="radio" class="toggle" data-target="dana" aria-checked="false"><span class="dot dot-dana" aria-hidden="true"></span>דנה</button>
+              <button type="button" role="radio" class="toggle" data-target="alon" aria-checked="false"><span class="dot dot-alon" aria-hidden="true"></span>אלון</button>
+              <button type="button" role="radio" class="toggle" data-target="noa" aria-checked="false"><span class="dot dot-noa" aria-hidden="true"></span>נועה</button>
+              <button type="button" role="radio" class="toggle" data-target="lior" aria-checked="false"><span class="dot dot-lior" aria-hidden="true"></span>ליאור</button>
+            </div>
+          </div>
+
+          <div class="composer-alert" id="uploadAlert" role="alert" hidden></div>
+          <div class="staged-list" id="stagedList" aria-label="קבצים מצורפים להודעה" hidden></div>
+
+          <div class="composer-row">
+            <button
+              class="btn btn-ghost btn-attach"
+              id="attachBtn"
+              type="button"
+              aria-label="צירוף קבצים"
+              title="צירוף קבצים (PDF, DOCX, PPTX, XLSX, CSV, TXT/MD, PNG, JPG, WEBP – עד 25 מ״ב)"
+            >
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <label class="sr-only" for="input">ההודעה שלך</label>
+            <textarea id="input" rows="1" placeholder="כתבו לצוות או צרפו קובץ…"></textarea>
+            <button class="btn btn-primary btn-send" id="sendBtn" type="submit" aria-label="שליחה" disabled>
+              <svg class="icon-send" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="composer-hint"><kbd>Enter</kbd> לשליחה · <kbd>Shift+Enter</kbd> לשורה חדשה · גרירת קבצים או הדבקת תמונה (<kbd>Ctrl+V</kbd>)</p>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- Team dialog (mobile) -->
+  <dialog class="dialog" id="teamDialog" aria-labelledby="teamTitle">
+    <div class="dialog-head">
+      <h2 id="teamTitle">הצוות בחדר</h2>
+      <button class="btn btn-ghost btn-icon" type="button" data-close aria-label="סגירה">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="roster roster-in-dialog" id="rosterDialog"></div>
+  </dialog>
+
+  <!-- Room files dialog (mobile) -->
+  <dialog class="dialog" id="filesDialog" aria-labelledby="filesDialogTitle">
+    <div class="dialog-head">
+      <h2 id="filesDialogTitle">קבצים בחדר</h2>
+      <button class="btn btn-ghost btn-icon" type="button" data-close aria-label="סגירה">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="roomFilesDialog"></div>
+  </dialog>
+
+  <!-- Delete uploaded file confirmation dialog -->
+  <dialog class="dialog dialog-sm" id="deleteFileDialog" aria-labelledby="deleteFileTitle">
+    <h2 id="deleteFileTitle">למחוק את הקובץ מהחדר?</h2>
+    <p class="dialog-text" id="deleteFileText">הקובץ יימחק מתיקיית ההעלאות ולא יהיה זמין עוד לסוכנים.</p>
+    <div class="dialog-actions">
+      <button class="btn btn-outline" type="button" data-close>ביטול</button>
+      <button class="btn btn-destructive" type="button" id="confirmDeleteFile">מחיקת הקובץ</button>
+    </div>
+  </dialog>
+
+  <!-- Clear confirmation dialog -->
+  <dialog class="dialog dialog-sm" id="clearDialog" aria-labelledby="clearTitle">
+    <h2 id="clearTitle">להתחיל שיחה חדשה?</h2>
+    <p class="dialog-text">כל ההודעות בחדר יימחקו לצמיתות. קבצי הידע של הצוות והקבצים בחדר לא יושפעו.</p>
+    <div class="dialog-actions">
+      <button class="btn btn-outline" type="button" data-close>ביטול</button>
+      <button class="btn btn-destructive" type="button" id="confirmClear">מחיקת השיחה</button>
+    </div>
+  </dialog>
+
+  <!-- Design research (paid) confirmation -->
+  <dialog class="dialog dialog-sm" id="researchDialog" aria-labelledby="researchTitle">
+    <h2 id="researchTitle">לעדכן את מחקר העיצוב של ליאור?</h2>
+    <p class="dialog-text" id="researchText"></p>
+    <div class="dialog-actions">
+      <button class="btn btn-outline" type="button" data-close>ביטול</button>
+      <button class="btn btn-primary" type="button" id="confirmResearch">עדכון המחקר</button>
+    </div>
+  </dialog>
+
+  <!-- Usage / cost dialog -->
+  <dialog class="dialog" id="usageDialog" aria-labelledby="usageTitle">
+    <div class="dialog-head">
+      <h2 id="usageTitle">עלות שימוש ב-API</h2>
+      <button class="btn btn-ghost btn-icon" type="button" data-close aria-label="סגירה">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="usageBody"></div>
+  </dialog>
+
+  <!-- Meeting summary dialog -->
+  <dialog class="dialog dialog-lg" id="summaryDialog" aria-labelledby="summaryTitle">
+    <div class="dialog-head">
+      <h2 id="summaryTitle">סיכום ישיבה</h2>
+      <button class="btn btn-ghost btn-icon" type="button" data-close aria-label="סגירה">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="summary-body md" id="summaryBody"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-outline" type="button" id="summaryCopy">העתקה</button>
+      <a class="btn btn-outline" id="summaryMd" download>הורדה כ-Markdown</a>
+      <a class="btn btn-primary" id="summaryDocx" download>הורדה כ-Word</a>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
