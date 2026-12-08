@@ -1,5 +1,11 @@
 # STI War Room
 
+## Demo
+
+[![STI War Room walkthrough (sped-up preview)](docs/demo-preview.gif)](https://talyanai.github.io/media/warroom-demo.mp4)
+
+[Watch the full video](https://talyanai.github.io/media/warroom-demo.mp4) (79 seconds, no sound. Scripted demo responses, not live model output.) The file is also in [`docs/demo.mp4`](docs/demo.mp4). The preview above is sped up.
+
 One shared chat room for **you** and four specialist agents:
 
 | Agent | Role | Knowledge |
